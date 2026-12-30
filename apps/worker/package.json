@@ -18,6 +18,7 @@
     "@cartbase/theme-default": "workspace:*",
     "@cartbase/theme-fashion": "workspace:*",
     "@cartbase/theme-beauty": "workspace:*",
+    "@cartbase/theme-biovitals": "workspace:*",
     "@cartbase/theme-electronics": "workspace:*",
     "@cartbase/theme-jewelry": "workspace:*",
     "@cartbase/theme-home": "workspace:*",

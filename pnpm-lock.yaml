@@ -308,6 +308,9 @@ importers:
       '@cartbase/theme-beauty':
         specifier: workspace:*
         version: link:../../themes/beauty
+      '@cartbase/theme-biovitals':
+        specifier: workspace:*
+        version: link:../../themes/biovitals
       '@cartbase/theme-default':
         specifier: workspace:*
         version: link:../../themes/default
@@ -443,6 +446,12 @@ importers:
         version: link:../../../packages/shared
 
   themes/beauty:
+    dependencies:
+      '@cartbase/theme-sdk':
+        specifier: workspace:*
+        version: link:../../packages/theme-sdk
+
+  themes/biovitals:
     dependencies:
       '@cartbase/theme-sdk':
         specifier: workspace:*

@@ -1,0 +1,46 @@
+import { createTheme, type ThemeManifest } from "@cartbase/theme-sdk";
+
+const color = (key: string, label: string, value: string) =>
+  ({ key, label, type: "color" as const, default: value, group: "Colors" });
+
+const manifest: ThemeManifest = {
+  id: "biovitals",
+  name: "BioVitals",
+  version: "1.0.0",
+  previewImage: "/static/themes/previews/default.webp",
+  description: "Calm wellness storefront with a split hero, clear product cards and pill buttons.",
+  supportedPages: ["home", "product", "collection", "search", "cart", "checkout", "page", "404"],
+  supportedBlocks: ["announcement-bar", "hero", "image-banner", "product-grid", "featured-collection", "category-grid", "image-with-text", "rich-text", "video-embed", "testimonials", "faq", "trust-badges", "logo-list", "spacer", "divider", "newsletter", "custom-html"],
+  designTokens: [
+    color("accent", "Accent", "#1f6f5b"),
+    color("accentContrast", "Accent text", "#ffffff"),
+    color("background", "Background", "#ffffff"),
+    color("text", "Text", "#17231f"),
+    color("muted", "Muted", "#56655f"),
+    color("surface", "Surface", "#f2f7f4"),
+    color("border", "Border", "#dbe6e0"),
+    { key: "headingFont", label: "Heading font", type: "font", default: "Manrope, system-ui, sans-serif", group: "Typography" },
+    { key: "radius", label: "Radius", type: "length", default: "12px", group: "Layout" },
+    { key: "container", label: "Container", type: "length", default: "1180px", group: "Layout" },
+  ],
+};
+
+const css = `
+.tk-header { border-bottom: 1px solid var(--t-border); }
+.tk-btn { border-radius: 999px; font-weight: 700; }
+.tk-hero--split { background: var(--t-surface); }
+.tk-hero--split .tk-hero-copy h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.08; }
+.tk-section-heading h2 { font-weight: 700; }
+.tk-card-media, .tk-pdp-media-main, .tk-category-card, .tk-testimonial, .tk-newsletter, .tk-summary { border-radius: var(--t-radius); }
+.tk-category-card, .tk-newsletter { background: var(--t-surface); border-color: var(--t-border); }
+.tk-card-price { color: var(--t-accent); font-weight: 700; }
+.tk-footer { background: var(--t-surface); border-top: 1px solid var(--t-border); }
+`;
+
+export const theme = createTheme({
+  manifest, css,
+  header: "split", hero: "split", card: "portrait", columns: 3,
+  productLayout: "split", collectionLayout: "toolbar", footer: "columns",
+});
+
+export default theme;

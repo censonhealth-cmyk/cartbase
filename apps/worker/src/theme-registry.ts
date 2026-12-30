@@ -2,6 +2,7 @@ import type { ThemeDefinition } from "@cartbase/theme-sdk";
 import defaultTheme from "@cartbase/theme-default";
 import fashionTheme from "@cartbase/theme-fashion";
 import beautyTheme from "@cartbase/theme-beauty";
+import biovitalsTheme from "@cartbase/theme-biovitals";
 import electronicsTheme from "@cartbase/theme-electronics";
 import jewelryTheme from "@cartbase/theme-jewelry";
 import homeTheme from "@cartbase/theme-home";
@@ -21,6 +22,7 @@ function register(theme: ThemeDefinition): void {
 register(defaultTheme);
 register(fashionTheme);
 register(beautyTheme);
+register(biovitalsTheme);
 register(electronicsTheme);
 register(jewelryTheme);
 register(homeTheme);
