@@ -38,13 +38,31 @@ const css = `
 .tk-hero--split:has(.tk-hero-copy h1:empty) .tk-hero-media { min-height: 0; aspect-ratio: auto; background: none; }
 .tk-hero--split:has(.tk-hero-copy h1:empty) .tk-hero-media img { position: static; display: block; width: 100%; height: auto; }
 .tk-card-price { color: var(--t-accent); font-weight: 700; }
+.bv-disclaimer { max-width: 80ch; margin: 24px auto 0; text-align: center; font-size: .8rem; line-height: 1.6; color: var(--t-muted); }
 .tk-footer { background: var(--t-surface); border-top: 1px solid var(--t-border); }
 `;
 
-export const theme = createTheme({
+const base = createTheme({
   manifest, css,
   header: "split", hero: "split", card: "portrait", columns: 3,
   productLayout: "split", collectionLayout: "toolbar", footer: "columns",
 });
+
+const disclaimer =
+  "BioVitals is a wellness marketplace. Product information is provided for general informational purposes and is not medical advice. Products are not intended to diagnose, treat, cure, or prevent any disease. Individual suitability and results vary. Consult a qualified healthcare professional before using supplements, particularly if you have a medical condition, take medication, or are pregnant or breastfeeding.";
+
+const withDisclaimer = (html: string) =>
+  html.replace("</footer>", `<div class="tk-container"><p class="bv-disclaimer">${disclaimer}</p></div></footer>`);
+
+export const theme: typeof base = {
+  ...base,
+  renderHome: (ctx, data) => withDisclaimer(base.renderHome(ctx, data)),
+  renderProduct: (ctx, data) => withDisclaimer(base.renderProduct(ctx, data)),
+  renderCollection: (ctx, data) => withDisclaimer(base.renderCollection(ctx, data)),
+  renderCart: (ctx, data) => withDisclaimer(base.renderCart(ctx, data)),
+  renderCheckout: (ctx, data) => withDisclaimer(base.renderCheckout(ctx, data)),
+  renderContent: (ctx, data) => withDisclaimer(base.renderContent(ctx, data)),
+  ...(base.renderNotFound && { renderNotFound: (ctx) => withDisclaimer(base.renderNotFound!(ctx)) }),
+};
 
 export default theme;
