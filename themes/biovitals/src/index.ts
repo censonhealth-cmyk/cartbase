@@ -33,6 +33,10 @@ const css = `
 .tk-section-heading h2 { font-weight: 700; }
 .tk-card-media, .tk-pdp-media-main, .tk-category-card, .tk-testimonial, .tk-newsletter, .tk-summary { border-radius: var(--t-radius); }
 .tk-category-card, .tk-newsletter { background: var(--t-surface); border-color: var(--t-border); }
+.tk-hero--split:has(.tk-hero-copy h1:empty) { display: block; min-height: 0; }
+.tk-hero--split:has(.tk-hero-copy h1:empty) .tk-hero-copy { display: none; }
+.tk-hero--split:has(.tk-hero-copy h1:empty) .tk-hero-media { min-height: 0; aspect-ratio: auto; background: none; }
+.tk-hero--split:has(.tk-hero-copy h1:empty) .tk-hero-media img { position: static; display: block; width: 100%; height: auto; }
 .tk-card-price { color: var(--t-accent); font-weight: 700; }
 .tk-footer { background: var(--t-surface); border-top: 1px solid var(--t-border); }
 `;
