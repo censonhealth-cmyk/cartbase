@@ -17,10 +17,7 @@
       "database_id": "c81490e0-c540-46be-8f8d-2c86e1a0dac9",
       "migrations_dir": "migrations"
     }
-    "r2_buckets": [
-  { "binding": "MEDIA", "bucket_name": "cartbase-media" }
-]
-  ],
+    ],
   "triggers": {
     "crons": ["*/5 * * * *"]
   },
