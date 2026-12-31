@@ -38,6 +38,7 @@ const css = `
 .tk-hero--split:has(.tk-hero-copy h1:empty) .tk-hero-media { min-height: 0; aspect-ratio: auto; background: none; }
 .tk-hero--split:has(.tk-hero-copy h1:empty) .tk-hero-media img { position: static; display: block; width: 100%; height: auto; }
 .tk-card-price { color: var(--t-accent); font-weight: 700; }
+.tk-header .tk-brand img + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bv-disclaimer { max-width: 80ch; margin: 24px auto 0; text-align: center; font-size: .8rem; line-height: 1.6; color: var(--t-muted); }
 .tk-footer { background: var(--t-surface); border-top: 1px solid var(--t-border); }
 `;
@@ -51,8 +52,11 @@ const base = createTheme({
 const disclaimer =
   "BioVitals is a wellness marketplace. Product information is provided for general informational purposes and is not medical advice. Products are not intended to diagnose, treat, cure, or prevent any disease. Individual suitability and results vary. Consult a qualified healthcare professional before using supplements, particularly if you have a medical condition, take medication, or are pregnant or breastfeeding.";
 
+const tagline =
+  "BioVitals is part of the RAVCARE wellness ecosystem. Our goal is to make it easier to discover products and information that complement your personal wellness goals.";
+
 const withDisclaimer = (html: string) =>
-  html.replace("</footer>", `<div class="tk-container"><p class="bv-disclaimer">${disclaimer}</p></div></footer>`);
+  html.replace("Thoughtfully selected, delivered with care.", tagline).replace("</footer>", `<div class="tk-container"><p class="bv-disclaimer">${disclaimer}</p></div></footer>`);
 
 export const theme: typeof base = {
   ...base,
