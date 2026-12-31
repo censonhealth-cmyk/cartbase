@@ -39,6 +39,7 @@ const css = `
 .tk-hero--split:has(.tk-hero-copy h1:empty) .tk-hero-media img { position: static; display: block; width: 100%; height: auto; }
 .tk-card-price { color: var(--t-accent); font-weight: 700; }
 .tk-header .tk-brand img + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tk-footer-bottom a { text-decoration: underline; }
 .bv-disclaimer { max-width: 80ch; margin: 24px auto 0; text-align: center; font-size: .8rem; line-height: 1.6; color: var(--t-muted); }
 .tk-footer { background: var(--t-surface); border-top: 1px solid var(--t-border); }
 `;
@@ -56,7 +57,10 @@ const tagline =
   "BioVitals is part of the RAVCARE wellness ecosystem. Our goal is to make it easier to discover products and information that complement your personal wellness goals.";
 
 const withDisclaimer = (html: string) =>
-  html.replace("Thoughtfully selected, delivered with care.", tagline).replace("</footer>", `<div class="tk-container"><p class="bv-disclaimer">${disclaimer}</p></div></footer>`);
+  html
+    .replace("<span>Powered by CartBase</span>", "")
+    .replace(/(<span>© \d{4} )RAVCARE(<\/span>)/, '$1<a href="https://ravcare.com">RAVCARE</a>$2')
+    .replace("Thoughtfully selected, delivered with care.", tagline).replace("</footer>", `<div class="tk-container"><p class="bv-disclaimer">${disclaimer}</p></div></footer>`);
 
 export const theme: typeof base = {
   ...base,
