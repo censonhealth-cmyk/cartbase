@@ -18,6 +18,7 @@ import { insecurePluginsAllowed } from "./remote-plugin-service";
 import { publicRoutes } from "./routes/public";
 import { paymentReturnRoutes, webhookRoutes } from "./routes/payments";
 import { storefrontRoutes } from "./routes/storefront";
+import { waitlistRoutes } from "./routes/waitlist";
 import { jsonError } from "./lib";
 
 const app = new Hono<AppContext>();
@@ -157,6 +158,8 @@ async function serveAdminShell(c: Context<AppContext>): Promise<Response> {
 
 app.get("/admin", (c) => serveAdminShell(c));
 app.get("/admin/*", (c) => serveAdminShell(c));
+
+app.route("/", waitlistRoutes);
 
 /* Storefront SSR + catch-all. Registered last. */
 app.route("/", storefrontRoutes);
